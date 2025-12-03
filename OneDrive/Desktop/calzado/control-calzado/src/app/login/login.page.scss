@@ -1,0 +1,162 @@
+// ===========================
+// PALETA DE COLORES — PARA DAMA (ELEGANTE Y SUAVE)
+// ===========================
+$primary: #EC4899;        // Rosa vibrante (título)
+$accent: #F59E0B;         // Dorado (bordes, detalles)
+$blue: #1d4ed8;           // Azul sólido (borde y texto)
+$white: #ffffff;
+$dark: #1e293b;
+
+// ===========================
+// CONTENEDOR GENERAL — ¡IMAGEN CLARA AL 100%!
+// ===========================
+.login-container {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: url('/assets/imagenes/login-background.jpg') center/cover fixed !important;
+  padding: 20px;
+  position: relative;
+
+  > * {
+    position: relative;
+    z-index: 2;
+  }
+}
+
+// ===========================
+// TARJETA DEL LOGIN — CON FONDO BLANCO SÓLIDO
+// ===========================
+.login-card {
+  width: 100%;
+  max-width: 380px;
+  background: $white;
+  border-radius: 22px;
+  padding: 32px 25px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  animation: fadeIn 0.6s ease-in-out;
+  border: 1px solid rgba(236, 72, 153, 0.2);
+}
+
+// ===========================
+// TÍTULO — ROSA OSCURO
+// ===========================
+.login-title {
+  text-align: center;
+  color: #BE185D;
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 25px;
+  letter-spacing: -0.5px;
+
+  &:after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, #EC4899, #F59E0B);
+    margin: 10px auto;
+    border-radius: 2px;
+  }
+}
+
+// ===========================
+// INPUTS — BORDE DORADO
+// ===========================
+ion-item {
+  --background: transparent;
+  --border-color: #FBBF24;
+  --highlight-color-focused: #FBBF24;
+  --color: $dark;
+  --padding-start: 12px;
+  --padding-end: 12px;
+  border-radius: 14px;
+  margin-bottom: 15px;
+  border: 1.5px solid #FBBF24;
+  box-shadow: 0 3px 6px rgba(251, 191, 36, 0.12);
+  transition: all 0.2s ease;
+
+  &:hover {
+    border-color: darken(#FBBF24, 10%);
+    box-shadow: 0 4px 8px rgba(251, 191, 36, 0.2);
+  }
+}
+
+// ===========================
+// BOTONES PRINCIPALES — ESTILO OUTLINE AZUL (IGUAL PARA AMBOS)
+// ===========================
+.login-btn {
+  width: 100%;
+  margin-top: 20px;
+  --background: transparent; /* Fondo blanco */
+  --border-color: $blue; /* Borde azul */
+  --color: $blue; /* Texto azul */
+  --border-radius: 14px;
+  --padding-top: 14px;
+  --padding-bottom: 14px;
+  font-size: 18px;
+  font-weight: bold;
+  border: 2px solid $blue; /* Borde azul */
+  box-shadow: none; /* Sin sombra */
+  transition: all 0.2s ease;
+
+  &:hover {
+    --background: rgba(29, 78, 216, 0.05); /* Fondo azul muy suave al hover */
+  }
+
+  &:active {
+    transform: scale(0.97);
+    box-shadow: 0 2px 6px rgba(29, 78, 216, 0.3);
+  }
+}
+
+// ===========================
+// FORMULARIO DE REGISTRO
+// ===========================
+.register-form {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+
+  .register-title {
+    text-align: center;
+    color: $dark;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 15px;
+  }
+}
+
+// ===========================
+// ANIMACIÓN DE ENTRADA
+// ===========================
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// ===========================
+// RESPONSIVE: MÓVIL
+// ===========================
+@media (max-width: 480px) {
+  .login-card {
+    padding: 24px 20px;
+  }
+
+  .login-title {
+    font-size: 22px;
+  }
+
+  ion-button {
+    --padding-top: 12px;
+    --padding-bottom: 12px;
+    font-size: 17px;
+  }
+}

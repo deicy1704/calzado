@@ -1,0 +1,581 @@
+// Variables de colores femeninos profesionales
+$primary-pink: #FF4081;
+$secondary-lavender: #9C27B0;
+$accent-coral: #FF6B9D;
+$accent-orange: #FF9F43;
+$soft-pink: #FCE4EC;
+$light-lavender: #F3E5F5;
+$light-yellow: #FFF8E1;
+$text-dark: #2C3E50;
+$text-light: #6B7280;
+$border-color: #FFB6C1;
+$white: #FFFFFF;
+$success-green: #10B981;
+$danger-red: #EF4444;
+
+// Contenedor principal
+.sale-container {
+  --background: linear-gradient(135deg, #FCE4EC 0%, #F3E5F5 100%);
+  min-height: 100vh;
+  padding: 0;
+}
+
+// Header personalizado
+ion-header {
+  background: $white;
+  box-shadow: 0 2px 8px rgba(255, 64, 129, 0.1);
+
+  ion-toolbar {
+    --background: $white;
+    --color: $primary-pink;
+    --border-width: 0;
+    --padding-start: 16px;
+    --padding-end: 16px;
+    --min-height: 64px;
+    
+    ion-back-button,
+    ion-button[slot="start"] {
+      --color: $primary-pink !important;
+      --background: transparent;
+      --icon-font-size: 28px;
+      color: $primary-pink !important;
+      
+      ion-icon {
+        font-size: 28px;
+        color: $primary-pink !important;
+      }
+    }
+    
+    ion-title {
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: $primary-pink !important;
+      letter-spacing: 0.5px;
+    }
+
+    ion-button[slot="end"] {
+      --background: $primary-pink !important;
+      --color: white !important;
+      --border-radius: 20px;
+      --padding-start: 20px;
+      --padding-end: 20px;
+      font-weight: 600;
+      text-transform: none;
+      box-shadow: 0 4px 12px rgba(255, 64, 129, 0.3);
+      transition: all 0.3s ease;
+
+      &:hover {
+        transform: scale(1.05);
+        box-shadow: 0 6px 16px rgba(255, 64, 129, 0.4);
+      }
+    }
+  }
+}
+
+// Card principal
+ion-card {
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(255, 64, 129, 0.15);
+  margin: 20px;
+  background: white;
+  border: none;
+  overflow: hidden;
+
+  ion-card-header {
+    background: linear-gradient(90deg, $primary-pink, $accent-coral, $accent-orange);
+    padding: 24px;
+    border-bottom: none;
+
+    ion-card-title {
+      color: $white;
+      font-size: 1.5rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin: 0;
+    }
+  }
+
+  ion-card-content {
+    padding: 0;
+  }
+}
+
+// Tabla de ventas recientes
+.sales-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  
+  thead {
+    tr {
+      background: linear-gradient(135deg, $soft-pink 0%, $light-lavender 100%);
+
+      th {
+        color: $text-dark;
+        font-weight: 700;
+        text-align: left;
+        padding: 16px 12px;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        border-bottom: 3px solid $primary-pink;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+
+        &:first-child {
+          padding-left: 24px;
+        }
+
+        &:last-child {
+          text-align: center;
+        }
+      }
+    }
+  }
+
+  tbody {
+    tr {
+      background: $white;
+      transition: all 0.3s ease;
+      border-bottom: 1px solid rgba(255, 182, 193, 0.2);
+
+      &:nth-child(even) {
+        background: $light-yellow;
+      }
+
+      &:hover {
+        background: linear-gradient(135deg, $soft-pink 0%, $light-lavender 100%);
+        transform: scale(1.01);
+        box-shadow: 0 4px 12px rgba(156, 39, 176, 0.15);
+        cursor: pointer;
+      }
+
+      td {
+        padding: 16px 12px;
+        color: $text-dark;
+        font-weight: 500;
+        font-size: 0.95rem;
+        vertical-align: middle;
+
+        &:first-child {
+          padding-left: 24px;
+          font-weight: 700;
+        }
+
+        // Imágenes de productos
+        img {
+          width: 60px;
+          height: 60px;
+          object-fit: cover;
+          border-radius: 12px;
+          border: 2px solid $border-color;
+          transition: all 0.3s ease;
+          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+          &:hover {
+            transform: scale(1.8);
+            border-color: $primary-pink;
+            box-shadow: 0 8px 24px rgba(255, 64, 129, 0.3);
+            z-index: 100;
+            position: relative;
+          }
+        }
+      }
+    }
+  }
+}
+
+// Columna de acciones
+.action-cell {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+
+  ion-button {
+    --border-radius: 8px;
+    --padding-start: 16px;
+    --padding-end: 16px;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+    height: 32px;
+    transition: all 0.3s ease;
+
+    &.edit-btn {
+      --border-width: 2px;
+      --border-color: #2196F3;
+      --color: #2196F3;
+      --background: transparent;
+
+      &:hover {
+        --background: #2196F3;
+        --color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(33, 150, 243, 0.3);
+      }
+    }
+
+    &.delete-btn {
+      --background: #EF4444;
+      --color: white;
+      box-shadow: 0 2px 8px rgba(239, 68, 68, 0.3);
+
+      &:hover {
+        --background: #DC2626;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+      }
+    }
+  }
+}
+
+// Producto seleccionado
+.selected-product {
+  background: linear-gradient(135deg, $soft-pink 0%, $light-lavender 100%);
+  border-left: 4px solid $primary-pink;
+  padding: 20px;
+  margin: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(255, 64, 129, 0.1);
+
+  h2 {
+    margin: 0 0 12px 0;
+    color: $text-dark;
+    font-weight: 700;
+    font-size: 1.25rem;
+    background: linear-gradient(90deg, $primary-pink, $accent-coral);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  p {
+    margin: 6px 0;
+    font-size: 0.95rem;
+    color: $text-dark;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    strong {
+      color: $primary-pink;
+      font-weight: 700;
+    }
+  }
+}
+
+// Tabla de productos disponibles
+.products-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  
+  thead {
+    tr {
+      background: linear-gradient(135deg, $soft-pink 0%, $light-lavender 100%);
+
+      th {
+        color: $text-dark;
+        font-weight: 700;
+        text-align: left;
+        padding: 14px 12px;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        border-bottom: 3px solid $primary-pink;
+
+        &:first-child {
+          padding-left: 24px;
+        }
+      }
+    }
+  }
+
+  tbody {
+    tr {
+      background: $white;
+      transition: all 0.3s ease;
+      border-bottom: 1px solid rgba(255, 182, 193, 0.2);
+      cursor: pointer;
+
+      &:nth-child(even) {
+        background: $light-yellow;
+      }
+
+      &:hover:not(.stock-empty) {
+        background: linear-gradient(135deg, $soft-pink 0%, $light-lavender 100%);
+        transform: scale(1.01);
+        box-shadow: 0 4px 12px rgba(156, 39, 176, 0.15);
+      }
+
+      &.stock-empty {
+        opacity: 0.5;
+        cursor: not-allowed;
+        background: #f1f5f9;
+
+        td {
+          color: #94a3b8;
+        }
+      }
+
+      td {
+        padding: 14px 12px;
+        color: $text-dark;
+        font-weight: 500;
+        font-size: 0.95rem;
+        vertical-align: middle;
+
+        &:first-child {
+          padding-left: 24px;
+          font-weight: 700;
+        }
+      }
+    }
+  }
+}
+
+// Estado sin datos
+.no-data {
+  text-align: center;
+  padding: 60px 20px;
+  color: $text-light;
+  
+  ion-icon {
+    font-size: 80px;
+    color: $border-color;
+    margin-bottom: 16px;
+  }
+
+  h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: $text-dark;
+    margin-bottom: 8px;
+  }
+
+  p {
+    font-size: 1rem;
+    color: $text-light;
+  }
+}
+
+// Alert de edición
+.sale-edit-alert {
+  --background: #ffffff;
+  --border-radius: 20px;
+  --box-shadow: 0 8px 24px rgba(255, 64, 129, 0.2);
+
+  .alert-head {
+    background: linear-gradient(90deg, $primary-pink, $accent-coral);
+    color: white;
+    padding: 16px 20px;
+    
+    h2 {
+      color: white;
+      font-weight: 700;
+      font-size: 1.25rem;
+    }
+  }
+
+  .alert-subheader {
+    text-align: center;
+    padding: 20px;
+    background: $soft-pink;
+    border-radius: 12px;
+    margin: 16px;
+
+    img {
+      max-width: 100px;
+      max-height: 100px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      margin-bottom: 12px;
+      border: 3px solid $border-color;
+    }
+
+    h3 {
+      margin: 8px 0;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: $text-dark;
+    }
+
+    p {
+      margin: 4px 0;
+      font-size: 0.95rem;
+      color: $text-light;
+    }
+  }
+
+  .alert-input-group {
+    padding: 16px;
+
+    .alert-input {
+      width: 100%;
+      padding: 14px;
+      border: 2px solid $border-color;
+      border-radius: 12px;
+      font-size: 1rem;
+      outline: none;
+      transition: all 0.3s ease;
+      margin-bottom: 12px;
+
+      &:focus {
+        border-color: $primary-pink;
+        box-shadow: 0 0 0 3px rgba(255, 64, 129, 0.1);
+      }
+    }
+  }
+
+  .alert-button-group {
+    padding: 16px;
+    display: flex;
+    gap: 12px;
+    border-top: 1px solid $soft-pink;
+
+    button {
+      flex: 1;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+
+      &.cancel-btn {
+        background: transparent;
+        color: $text-light;
+        border: 2px solid $border-color;
+
+        &:hover {
+          background: $soft-pink;
+          border-color: $primary-pink;
+          color: $primary-pink;
+        }
+      }
+
+      &.confirm-btn {
+        background: linear-gradient(135deg, $primary-pink, $accent-coral);
+        color: white;
+        box-shadow: 0 4px 12px rgba(255, 64, 129, 0.3);
+
+        &:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 6px 16px rgba(255, 64, 129, 0.4);
+        }
+      }
+    }
+  }
+}
+
+// Responsive
+@media (max-width: 1024px) {
+  .sales-table,
+  .products-table {
+    font-size: 0.85rem;
+
+    thead th {
+      padding: 12px 8px;
+      font-size: 0.75rem;
+    }
+
+    tbody td {
+      padding: 12px 8px;
+      font-size: 0.85rem;
+
+      img {
+        width: 50px;
+        height: 50px;
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  ion-card {
+    margin: 12px;
+    border-radius: 16px;
+  }
+
+  .selected-product {
+    margin: 12px;
+    padding: 16px;
+  }
+
+  .sales-table,
+  .products-table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+
+    thead {
+      display: none;
+    }
+
+    tbody {
+      display: block;
+
+      tr {
+        display: block;
+        margin-bottom: 16px;
+        border: 2px solid $border-color;
+        border-radius: 12px;
+        padding: 16px;
+        box-shadow: 0 2px 8px rgba(255, 64, 129, 0.1);
+
+        &:hover {
+          transform: none;
+        }
+
+        td {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding: 8px 0;
+          border-bottom: 1px solid rgba(255, 182, 193, 0.2);
+
+          &:first-child {
+            padding-left: 0;
+          }
+
+          &:last-child {
+            border-bottom: none;
+            padding-top: 12px;
+            margin-top: 8px;
+            border-top: 2px solid $soft-pink;
+          }
+
+          &:before {
+            content: attr(data-label);
+            font-weight: 700;
+            color: $primary-pink;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+          }
+
+          img {
+            width: 80px;
+            height: 80px;
+          }
+        }
+      }
+    }
+  }
+
+  .action-cell {
+    flex-direction: column;
+    gap: 8px;
+
+    ion-button {
+      width: 100%;
+    }
+  }
+}

@@ -1,0 +1,110 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button 
+        (click)="goBack()" 
+        style="--background: #FF4081; --color: white;">
+        <ion-icon name="arrow-back"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Reportes</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="report-container">
+
+  <!-- 🔍 Panel de Filtros -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Filtros</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-item>
+        <ion-label>Fecha Inicio</ion-label>
+        <ion-datetime [(ngModel)]="startDate" displayFormat="DD/MM/YYYY"></ion-datetime>
+      </ion-item>
+      <ion-item>
+        <ion-label>Fecha Fin</ion-label>
+        <ion-datetime [(ngModel)]="endDate" displayFormat="DD/MM/YYYY"></ion-datetime>
+      </ion-item>
+      <ion-item>
+        <ion-label>Tipo de Producto</ion-label>
+        <ion-select [(ngModel)]="productTypeFilter" interface="popover">
+          <ion-select-option value="">Todos</ion-select-option>
+          <ion-select-option value="deportivo">Deportivo</ion-select-option>
+          <ion-select-option value="casual">Casual</ion-select-option>
+        </ion-select>
+      </ion-item>
+      <div class="filter-buttons">
+        <ion-button fill="outline" (click)="clearFilters()">Limpiar</ion-button>
+        <ion-button style="--background: #FF4081; --color: white;" (click)="applyFilters()">Aplicar</ion-button>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- 📊 Gráfico de Productividad -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Productividad por Mes</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <div class="chart-container">
+        <canvas #barChart></canvas>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- 💰 Total de Ventas -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Total de Ventas</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <div *ngIf="totalSales > 0; else noSales">
+        <div class="selected-product">
+          <h2>{{ totalSales | currency:'COP':'symbol':'1.0-0' }}</h2>
+        </div>
+      </div>
+      <ng-template #noSales>
+        <div class="selected-product">
+          <h2>0</h2>
+        </div>
+      </ng-template>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- ⚠️ Productos con Stock Bajo -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Productos con Stock Bajo</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <div *ngIf="lowStockProducts.length > 0; else noLowStock">
+        <table class="reports-table">
+          <thead>
+            <tr>
+              <th>Producto</th>
+              <th>Categoría</th>
+              <th>Talla</th>
+              <th>Stock</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let product of lowStockProducts">
+              <td>{{ product.name }}</td>
+              <td>{{ product.category }}</td>
+              <td>{{ product.size }}</td>
+              <td [class.low-stock]="product.stock <= 5" [class.critical-stock]="product.stock <= 2">
+                {{ product.stock }}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <ng-template #noLowStock>
+        <div class="no-data">No hay productos con stock bajo.</div>
+      </ng-template>
+    </ion-card-content>
+  </ion-card>
+
+</ion-content>

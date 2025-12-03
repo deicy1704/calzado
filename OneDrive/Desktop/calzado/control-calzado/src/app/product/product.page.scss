@@ -1,0 +1,416 @@
+// product.page.scss
+
+// Variables de colores femeninos
+$primary-pink: #FF4081;
+$secondary-lavender: #9C27B0;
+$accent-coral: #FF6B9D;
+$accent-orange: #FF9F43;
+$soft-pink: #FCE4EC;
+$light-lavender: #F3E5F5;
+$light-yellow: #FFF8E1;
+$text-dark: #2C3E50;
+$text-light: #6B7280;
+$border-color: #FFB6C1;
+$white: #FFFFFF;
+
+// Contenedor principal
+.product-container {
+  --background: linear-gradient(135deg, #FCE4EC 0%, #F3E5F5 100%);
+  min-height: 100vh;
+}
+
+// Header personalizado con botones visibles
+ion-header {
+  background: $white;
+  box-shadow: 0 2px 8px rgba(255, 64, 129, 0.1);
+
+  ion-toolbar {
+    --background: $white;
+    --color: $primary-pink;
+    --border-width: 0;
+    --padding-start: 16px;
+    --padding-end: 16px;
+    --min-height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    
+    // Botón de volver/cerrar (flecha)
+    ion-back-button,
+    ion-button[slot="start"] {
+      --color: $primary-pink !important;
+      --background: transparent;
+      --icon-font-size: 28px;
+      --padding-start: 0;
+      --padding-end: 8px;
+      color: $primary-pink !important;
+      margin: 0;
+      
+      ion-icon {
+        font-size: 28px;
+        color: $primary-pink !important;
+      }
+    }
+    
+    ion-title {
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: $primary-pink !important;
+      letter-spacing: 0.5px;
+      padding: 0 12px;
+      flex: 1;
+    }
+
+    // Botón de agregar (slot="end")
+    ion-button[slot="end"] {
+      --background: $primary-pink !important;
+      --background-activated: $accent-coral !important;
+      --background-hover: $accent-coral !important;
+      --color: white !important;
+      --border-radius: 20px;
+      --padding-start: 20px;
+      --padding-end: 20px;
+      --box-shadow: 0 4px 12px rgba(255, 64, 129, 0.3);
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-transform: none;
+      height: 40px;
+      margin: 0;
+      transition: all 0.3s ease;
+
+      &:hover {
+        transform: scale(1.05);
+        --box-shadow: 0 6px 16px rgba(255, 64, 129, 0.4);
+      }
+
+      ion-icon {
+        margin-right: 6px;
+        font-size: 20px;
+        color: white !important;
+      }
+    }
+  }
+}
+
+// Card de Lista de Productos
+ion-card {
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(255, 64, 129, 0.15);
+  margin: 20px;
+  background: white;
+  border: none;
+  overflow: hidden;
+
+  ion-card-header {
+    background: linear-gradient(90deg, $primary-pink, $accent-coral, $accent-orange);
+    padding: 24px;
+    border-bottom: none;
+
+    ion-card-title {
+      color: $white;
+      font-size: 1.5rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin: 0;
+    }
+  }
+
+  ion-card-content {
+    padding: 0;
+  }
+}
+
+// Tabla de productos
+.products-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  
+  thead {
+    tr {
+      background: linear-gradient(135deg, $soft-pink 0%, $light-lavender 100%);
+
+      th {
+        color: $text-dark;
+        font-weight: 700;
+        text-align: left;
+        padding: 16px 12px;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        border-bottom: 3px solid $primary-pink;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+
+        &:first-child {
+          padding-left: 24px;
+        }
+
+        &:last-child {
+          text-align: center;
+        }
+      }
+    }
+  }
+
+  tbody {
+    tr {
+      background: $white;
+      transition: all 0.3s ease;
+      border-bottom: 1px solid rgba(255, 182, 193, 0.2);
+
+      &:nth-child(even) {
+        background: $light-yellow;
+      }
+
+      &:hover {
+        background: linear-gradient(135deg, $soft-pink 0%, $light-lavender 100%);
+        transform: scale(1.01);
+        box-shadow: 0 4px 12px rgba(156, 39, 176, 0.15);
+        cursor: pointer;
+      }
+
+      td {
+        padding: 16px 12px;
+        color: $text-dark;
+        font-weight: 500;
+        font-size: 0.95rem;
+        vertical-align: middle;
+
+        &:first-child {
+          padding-left: 24px;
+          font-weight: 700;
+          color: $text-dark;
+        }
+
+        // Imágenes de productos
+        img {
+          width: 60px;
+          height: 60px;
+          object-fit: cover;
+          border-radius: 12px;
+          border: 2px solid $border-color;
+          transition: all 0.3s ease;
+          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+          &:hover {
+            transform: scale(1.8);
+            border-color: $primary-pink;
+            box-shadow: 0 8px 24px rgba(255, 64, 129, 0.3);
+            z-index: 100;
+            position: relative;
+          }
+        }
+
+        // Botones de acción
+        &:last-child {
+          text-align: center;
+          display: flex;
+          gap: 8px;
+          justify-content: center;
+        }
+      }
+    }
+  }
+}
+
+// Botones de Editar y Eliminar
+ion-button[size="small"] {
+  --border-radius: 8px;
+  --padding-start: 16px;
+  --padding-end: 16px;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.5px;
+  height: 32px;
+  transition: all 0.3s ease;
+
+  &.button-outline {
+    --border-width: 2px;
+    --border-color: #2196F3;
+    --color: #2196F3;
+    --background: transparent;
+
+    &:hover {
+      --background: #2196F3;
+      --color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(33, 150, 243, 0.3);
+    }
+  }
+
+  &:not(.button-outline) {
+    --background: #EF4444;
+    --color: white;
+    --border-color: #EF4444;
+    box-shadow: 0 2px 8px rgba(239, 68, 68, 0.3);
+
+    &:hover {
+      --background: #DC2626;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+    }
+  }
+}
+
+// Badges de categoría
+.category-badge {
+  padding: 6px 12px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: capitalize;
+  display: inline-block;
+
+  &.deportivo {
+    background: linear-gradient(135deg, #EC4899, #DB2777);
+    color: white;
+  }
+
+  &.casual {
+    background: linear-gradient(135deg, #A855F7, #9333EA);
+    color: white;
+  }
+
+  &.formal {
+    background: linear-gradient(135deg, #F43F5E, #E11D48);
+    color: white;
+  }
+}
+
+// Estado sin productos
+.no-products {
+  text-align: center;
+  padding: 60px 20px;
+  color: $text-light;
+  
+  ion-icon {
+    font-size: 80px;
+    color: $border-color;
+    margin-bottom: 16px;
+  }
+
+  h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: $text-dark;
+    margin-bottom: 8px;
+  }
+
+  p {
+    font-size: 1rem;
+    color: $text-light;
+  }
+}
+
+// Responsive
+@media (max-width: 1024px) {
+  .products-table {
+    font-size: 0.85rem;
+
+    thead th {
+      padding: 12px 8px;
+      font-size: 0.75rem;
+    }
+
+    tbody td {
+      padding: 12px 8px;
+      font-size: 0.85rem;
+
+      img {
+        width: 50px;
+        height: 50px;
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  ion-card {
+    margin: 12px;
+    border-radius: 16px;
+  }
+
+  ion-header ion-toolbar {
+    --padding-start: 12px;
+    --padding-end: 12px;
+
+    ion-title {
+      font-size: 1.25rem;
+    }
+
+    ion-button[slot="end"] {
+      --padding-start: 16px;
+      --padding-end: 16px;
+      font-size: 0.85rem;
+      height: 36px;
+    }
+  }
+
+  .products-table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+
+    thead {
+      display: none;
+    }
+
+    tbody {
+      display: block;
+
+      tr {
+        display: block;
+        margin-bottom: 16px;
+        border: 2px solid $border-color;
+        border-radius: 12px;
+        padding: 16px;
+        box-shadow: 0 2px 8px rgba(255, 64, 129, 0.1);
+
+        &:hover {
+          transform: none;
+        }
+
+        td {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding: 8px 0;
+          border-bottom: 1px solid rgba(255, 182, 193, 0.2);
+
+          &:first-child {
+            padding-left: 0;
+          }
+
+          &:last-child {
+            border-bottom: none;
+            padding-top: 12px;
+            margin-top: 8px;
+            border-top: 2px solid $soft-pink;
+          }
+
+          &:before {
+            content: attr(data-label);
+            font-weight: 700;
+            color: $primary-pink;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+          }
+
+          img {
+            width: 80px;
+            height: 80px;
+          }
+        }
+      }
+    }
+  }
+
+  ion-button[size="small"] {
+    flex: 1;
+  }
+}

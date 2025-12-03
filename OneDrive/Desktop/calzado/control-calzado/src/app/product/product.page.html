@@ -1,0 +1,150 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+
+    <!-- FLECHA PRIMERO, LUEGO EL TÍTULO -->
+    <ion-buttons slot="start" style="display: flex; align-items: center;">
+      <ion-button (click)="goBack()">
+        <ion-icon name="arrow-back"></ion-icon>
+      </ion-button>
+      <ion-title style="margin-left: 10px;">Productos</ion-title>
+    </ion-buttons>
+
+    <!-- BOTÓN AGREGAR A LA DERECHA -->
+    <ion-buttons slot="end">
+      <ion-button (click)="toggleForm()">
+        <ion-icon name="add"></ion-icon>
+        Agregar
+      </ion-button>
+    </ion-buttons>
+
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="product-container">
+
+  <!-- Formulario -->
+  <ion-card *ngIf="showForm">
+    <ion-card-header>
+      <ion-card-title>{{ isEditing ? 'Editar Producto' : 'Agregar Producto' }}</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <form (ngSubmit)="handleSubmit()">
+        <ion-item>
+          <ion-label position="stacked">Nombre</ion-label>
+          <ion-input name="nombre" [(ngModel)]="newProduct.name" required></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="stacked">Categoría</ion-label>
+          <ion-select name="categoria" [(ngModel)]="newProduct.category" required>
+            <ion-select-option value="deportivo">Deportivo</ion-select-option>
+            <ion-select-option value="casual">Casual</ion-select-option>
+          </ion-select>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="stacked">Talla</ion-label>
+          <ion-select name="talla" [(ngModel)]="newProduct.size" required>
+            <ion-select-option *ngFor="let t of [35,36,37,38,39,40,41,42,43,44]" [value]="t">{{ t }}</ion-select-option>
+          </ion-select>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="stacked">Stock</ion-label>
+          <ion-input name="stock" type="number" [(ngModel)]="newProduct.stock"></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="stacked">Precio</ion-label>
+          <ion-input name="precio" type="number" [(ngModel)]="newProduct.price"></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="stacked">Costo</ion-label>
+          <ion-input name="costo" type="number" [(ngModel)]="newProduct.cost"></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="stacked">Fecha de Ingreso</ion-label>
+          <ion-input name="fecha" type="date" [(ngModel)]="newProduct.date" required></ion-input>
+        </ion-item>
+
+        <!-- Imagen -->
+        <ion-item>
+          <ion-label position="stacked">Imagen</ion-label>
+          <ion-select name="imagen" [(ngModel)]="newProduct.image" placeholder="Selecciona una imagen">
+            <ion-select-option *ngFor="let img of availableImages" [value]="img.name">
+              {{ img.label }}
+            </ion-select-option>
+          </ion-select>
+          <div *ngIf="newProduct.image" style="margin-top: 10px; text-align: center;">
+            <img [src]="'assets/imagenes/' + newProduct.image" alt="Previsualización" style="max-width: 100px; max-height: 100px; border-radius: 8px;">
+          </div>
+        </ion-item>
+
+        <ion-button expand="block" type="submit" [disabled]="!newProduct.name || !newProduct.category || !newProduct.size">
+          {{ isEditing ? 'Actualizar' : 'Agregar' }}
+        </ion-button>
+
+        <ion-button expand="block" fill="outline" (click)="cancelForm()">
+          Cancelar
+        </ion-button>
+      </form>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Lista de productos -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Lista de Productos</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <div *ngIf="products.length > 0; else noProducts">
+        <table class="products-table">
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Categoría</th>
+              <th>Talla</th>
+              <th>Stock</th>
+              <th>Precio</th>
+              <th>Costo</th>
+              <th>Fecha</th>
+              <th>Imagen</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let product of products">
+              <td>{{ product.name }}</td>
+              <td>{{ product.category }}</td>
+              <td>{{ product.size }}</td>
+              <td>{{ product.stock }}</td>
+              <!-- ✅ CORREGIDO: Formato COP sin decimales -->
+              <td>{{ product.price | currency:'COP':'symbol':'1.0-0' }}</td>
+              <td>{{ product.cost | currency:'COP':'symbol':'1.0-0' }}</td>
+              <td>{{ product.date }}</td>
+              <td>
+                <img *ngIf="product.image" [src]="'assets/imagenes/' + product.image" [alt]="product.name" style="max-width: 50px; max-height: 50px; border-radius: 8px;">
+                <span *ngIf="!product.image">Sin imagen</span>
+              </td>
+              <td class="action-cell">
+                <ion-button size="small" fill="outline" color="primary" (click)="editProduct(product)">
+                  Editar
+                </ion-button>
+                <ion-button size="small" fill="outline" color="danger" (click)="deleteProduct(product)">
+                  Eliminar
+                </ion-button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <ng-template #noProducts>
+        <div class="no-data">No hay productos registrados.</div>
+      </ng-template>
+    </ion-card-content>
+  </ion-card>
+
+</ion-content>

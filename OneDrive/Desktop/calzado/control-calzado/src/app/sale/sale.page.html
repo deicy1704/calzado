@@ -1,0 +1,81 @@
+<!-- ✅ Encabezado con flecha de regresar (SIEMPRE va al inicio de la página) -->
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="goBack()">
+        <ion-icon name="arrow-back"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Ventas Recientes</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<!-- Contenido de la página -->
+<ion-content class="ion-padding">
+
+  <!-- Tarjeta: Ventas Recientes -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Ventas Recientes</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <div *ngIf="recentSales.length > 0; else noSales">
+        <table class="sales-table">
+          <thead>
+            <tr>
+              <th>Producto</th>
+              <th>Talla</th>
+              <th>Cantidad</th>
+              <th>Precio Unitario</th>
+              <th>Total</th>
+              <th>Fecha</th>
+              <th>Imagen</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let sale of recentSales">
+              <td>{{ sale.productName }}</td>
+              <td>{{ sale.size }}</td>
+              <td>{{ sale.quantity }}</td>
+              <!-- ✅ CORRECCIÓN: Multiplicar por 1000 y formatear como COP -->
+              <td>${{ (sale.price * 1000).toLocaleString('es-CO', { minimumFractionDigits: 0 }) }}</td>
+              <!-- ✅ CORRECCIÓN: Multiplicar por 1000 y formatear como COP -->
+              <td>${{ (sale.total * 1000).toLocaleString('es-CO', { minimumFractionDigits: 0 }) }}</td>
+              <td>{{ sale.date }}</td>
+              <td>
+                <img 
+                  *ngIf="sale.productImage" 
+                  [src]="'assets/imagenes/' + sale.productImage" 
+                  alt="Imagen" 
+                  style="max-width: 50px; max-height: 50px; border-radius: 8px;">
+                <span *ngIf="!sale.productImage">—</span>
+              </td>
+              <td class="action-cell">
+                <ion-button 
+                  size="small" 
+                  fill="outline" 
+                  color="primary" 
+                  (click)="editSale(sale)">
+                  Editar
+                </ion-button>
+                <ion-button 
+                  size="small" 
+                  fill="outline" 
+                  color="danger" 
+                  (click)="deleteSale(sale)">
+                  Eliminar
+                </ion-button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <ng-template #noSales>
+        <div class="no-data">No hay ventas registradas.</div>
+      </ng-template>
+    </ion-card-content>
+  </ion-card>
+
+</ion-content>

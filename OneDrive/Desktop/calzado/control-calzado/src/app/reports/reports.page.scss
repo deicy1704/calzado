@@ -1,0 +1,377 @@
+// reports.page.scss
+
+// Variables de colores femeninos
+$primary-pink: #FF4081;
+$secondary-lavender: #9C27B0;
+$accent-coral: #FF6B9D;
+$soft-pink: #FCE4EC;
+$light-lavender: #F3E5F5;
+$text-dark: #2C3E50;
+$text-light: #6B7280;
+$border-color: #FFB6C1;
+$success-green: #10B981;
+$warning-yellow: #F59E0B;
+$danger-red: #EF4444;
+
+.report-container {
+  --background: linear-gradient(135deg, #FCE4EC 0%, #F3E5F5 100%);
+  padding: 16px;
+}
+
+// Header personalizado
+ion-header {
+  ion-toolbar {
+    --background: linear-gradient(90deg, #FF4081, #9C27B0, #FF4081);
+    --color: white;
+    
+    ion-title {
+      font-weight: 600;
+      font-size: 1.25rem;
+      letter-spacing: 0.5px;
+    }
+
+    ion-button {
+      --border-radius: 50%;
+      margin: 4px;
+      
+      ion-icon {
+        font-size: 24px;
+      }
+    }
+  }
+}
+
+// Cards generales
+ion-card {
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(255, 64, 129, 0.15);
+  margin-bottom: 20px;
+  background: white;
+  border: 1px solid rgba(255, 182, 193, 0.3);
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(255, 64, 129, 0.2);
+  }
+
+  ion-card-header {
+    padding: 20px 20px 12px;
+    border-bottom: 2px solid $soft-pink;
+
+    ion-card-title {
+      color: $text-dark;
+      font-size: 1.25rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, $primary-pink, $secondary-lavender);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+  }
+
+  ion-card-content {
+    padding: 20px;
+  }
+}
+
+// Filtros
+ion-item {
+  --background: transparent;
+  --border-color: $border-color;
+  --border-width: 0 0 1px 0;
+  --padding-start: 0;
+  --inner-padding-end: 0;
+  margin-bottom: 16px;
+
+  ion-label {
+    color: $text-dark;
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+  }
+
+  ion-datetime,
+  ion-select {
+    --placeholder-color: $text-light;
+    --padding-start: 12px;
+    border: 1px solid $border-color;
+    border-radius: 8px;
+    background: $soft-pink;
+    color: $text-dark;
+    font-weight: 500;
+  }
+}
+
+// Botones de filtro
+.filter-buttons {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid $soft-pink;
+
+  ion-button {
+    --border-radius: 20px;
+    --padding-start: 24px;
+    --padding-end: 24px;
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+
+    &[fill="outline"] {
+      --border-color: $primary-pink;
+      --color: $primary-pink;
+      
+      &:hover {
+        --background: $soft-pink;
+        transform: scale(1.05);
+      }
+    }
+
+    &:not([fill="outline"]) {
+      --background: linear-gradient(135deg, $primary-pink, $accent-coral);
+      --color: white;
+      box-shadow: 0 4px 12px rgba(255, 64, 129, 0.3);
+
+      &:hover {
+        --background: linear-gradient(135deg, $accent-coral, $primary-pink);
+        transform: scale(1.05);
+        box-shadow: 0 6px 16px rgba(255, 64, 129, 0.4);
+      }
+    }
+  }
+}
+
+// Contenedor del gráfico
+.chart-container {
+  width: 100%;
+  height: 300px;
+  padding: 16px 0;
+  background: linear-gradient(135deg, $soft-pink 0%, $light-lavender 100%);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  canvas {
+    max-width: 100%;
+    max-height: 100%;
+  }
+}
+
+// Total de ventas
+.selected-product {
+  text-align: center;
+  padding: 24px;
+  background: linear-gradient(135deg, $soft-pink 0%, $light-lavender 100%);
+  border-radius: 12px;
+  border: 2px solid $border-color;
+
+  h2 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    background: linear-gradient(90deg, $primary-pink, $accent-coral);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 0;
+    text-shadow: 0 2px 8px rgba(255, 64, 129, 0.2);
+  }
+}
+
+// Tabla de reportes
+.reports-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(255, 64, 129, 0.1);
+
+  thead {
+    tr {
+      background: linear-gradient(90deg, $primary-pink, $secondary-lavender);
+
+      th {
+        color: white;
+        font-weight: 700;
+        text-align: left;
+        padding: 16px;
+        font-size: 0.95rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        border-bottom: 3px solid $accent-coral;
+
+        &:first-child {
+          border-top-left-radius: 12px;
+        }
+
+        &:last-child {
+          border-top-right-radius: 12px;
+        }
+      }
+    }
+  }
+
+  tbody {
+    tr {
+      background: white;
+      transition: all 0.3s ease;
+
+      &:nth-child(even) {
+        background: $soft-pink;
+      }
+
+      &:hover {
+        background: $light-lavender;
+        transform: scale(1.01);
+        box-shadow: 0 2px 8px rgba(156, 39, 176, 0.15);
+      }
+
+      td {
+        padding: 14px 16px;
+        color: $text-dark;
+        font-weight: 500;
+        font-size: 0.95rem;
+        border-bottom: 1px solid rgba(255, 182, 193, 0.3);
+
+        &.low-stock {
+          color: $warning-yellow;
+          font-weight: 700;
+          background: rgba(245, 158, 11, 0.1);
+          border-left: 3px solid $warning-yellow;
+        }
+
+        &.critical-stock {
+          color: $danger-red;
+          font-weight: 700;
+          background: rgba(239, 68, 68, 0.1);
+          border-left: 3px solid $danger-red;
+          animation: pulse 2s infinite;
+        }
+      }
+    }
+  }
+}
+
+// Animación para stock crítico
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+// Sin datos
+.no-data {
+  text-align: center;
+  padding: 40px;
+  color: $text-light;
+  font-size: 1.1rem;
+  font-weight: 500;
+  background: $soft-pink;
+  border-radius: 12px;
+  border: 2px dashed $border-color;
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .report-container {
+    padding: 12px;
+  }
+
+  ion-card {
+    margin-bottom: 16px;
+
+    ion-card-header {
+      padding: 16px;
+
+      ion-card-title {
+        font-size: 1.1rem;
+      }
+    }
+
+    ion-card-content {
+      padding: 16px;
+    }
+  }
+
+  .chart-container {
+    height: 250px;
+    padding: 12px 0;
+  }
+
+  .selected-product h2 {
+    font-size: 2rem;
+  }
+
+  .reports-table {
+    font-size: 0.85rem;
+
+    thead th {
+      padding: 12px 8px;
+      font-size: 0.85rem;
+    }
+
+    tbody td {
+      padding: 10px 8px;
+      font-size: 0.85rem;
+    }
+  }
+
+  .filter-buttons {
+    flex-direction: column;
+
+    ion-button {
+      width: 100%;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .reports-table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+
+    thead, tbody, tr, th, td {
+      display: block;
+    }
+
+    thead {
+      display: none;
+    }
+
+    tbody tr {
+      margin-bottom: 16px;
+      border: 1px solid $border-color;
+      border-radius: 8px;
+      padding: 12px;
+
+      td {
+        position: relative;
+        padding-left: 50%;
+        text-align: right;
+        border-bottom: 1px solid rgba(255, 182, 193, 0.2);
+
+        &:before {
+          content: attr(data-label);
+          position: absolute;
+          left: 12px;
+          font-weight: 700;
+          color: $primary-pink;
+          text-align: left;
+        }
+
+        &:last-child {
+          border-bottom: none;
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,93 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <!-- Título de la aplicación (a la izquierda) -->
+    <ion-title slot="start" class="app-title">Tienda de Calzado</ion-title>
+
+    <!-- Botones de navegación y logout (a la derecha) -->
+    <ion-buttons slot="end" class="header-buttons">
+      <ion-button routerLink="/product" color="primary">
+        GESTIONAR PRODUCTOS
+      </ion-button>
+
+      <ion-button routerLink="/sale" color="success">
+        REGISTRAR VENTA
+      </ion-button>
+
+      <ion-button routerLink="/reports" color="medium">
+        VER REPORTES DE VENTAS
+      </ion-button>
+
+      <ion-button (click)="logout()" color="danger">
+        CERRAR SESIÓN
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="home-background">
+
+  <!-- TÍTULO CENTRAL DEL CATÁLOGO -->
+  <div class="page-title-container">
+    <h2 class="catalog-title">Catálogo de Calzado</h2>
+
+    <!-- Barra de búsqueda -->
+    <ion-searchbar
+      [(ngModel)]="searchTerm"
+      (ionChange)="filterProducts()"
+      placeholder="Buscar por nombre o categoría..."
+      animated="true"
+      showCancelButton="focus"
+      style="margin-top: 12px; margin-bottom: 12px;">
+    </ion-searchbar>
+  </div>
+
+  <!-- SECCIÓN DE PRODUCTOS -->
+  <div class="products-section">
+    <div class="products-grid">
+      <div *ngFor="let product of products" class="product-card">
+        <div class="product-image-container">
+          <img 
+            *ngIf="product.image; else noImage" 
+            [src]="'assets/imagenes/' + product.image" 
+            [alt]="product.name" 
+            class="product-image"
+            (error)="onImageError($event)"
+          />
+          <ng-template #noImage>
+            <div class="no-image-placeholder">
+              <ion-icon name="image-outline" size="large" color="medium"></ion-icon>
+            </div>
+          </ng-template>
+        </div>
+
+        <div class="product-info">
+          <h3 class="product-name">{{ product.name }}</h3>
+          <p class="product-category">{{ product.category | titlecase }}</p>
+          <p class="product-size">Talla: {{ product.size }}</p>
+          <p class="product-stock" [class.low-stock]="product.stock < 5">
+            Stock: {{ product.stock }}
+          </p>
+          <p class="product-price">${{ product.price }}</p>
+
+          <ion-button
+            expand="block"
+            color="success"
+            (click)="sellProduct(product)"
+            [disabled]="product.stock <= 0"
+            class="sell-button">
+            <ion-icon name="cart-outline" slot="start"></ion-icon>
+            {{ product.stock > 0 ? 'Vender' : 'Sin Stock' }}
+          </ion-button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mensaje cuando no hay productos -->
+  <div *ngIf="products.length === 0" class="empty-state">
+    <ion-icon name="storefront-outline" size="large" color="medium"></ion-icon>
+    <h3>No hay productos disponibles</h3>
+    <p>Agrega productos desde la gestión de productos</p>
+  </div>
+
+</ion-content>
